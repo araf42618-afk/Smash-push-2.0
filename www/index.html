@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0,
+    maximum-scale=1.0, user-scalable=no">
+
+  <meta name="theme-color" content="#10172a">
+
+  <title>SHAPE RUSH</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="app">
+
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="screen">
+      <h1>SHAPE RUSH</h1>
+      <p>Match it before time runs out!</p>
+
+      <button id="hostBtn">HOST GAME</button>
+      <button id="joinBtn">JOIN GAME</button>
+    </section>
+
+    <!-- JOIN SCREEN -->
+    <section id="joinScreen" class="screen hidden">
+      <h2>Join Room</h2>
+
+      <input id="hostIP"
+        placeholder="Host IP: 192.168.1.1">
+
+      <input id="playerName"
+        placeholder="Your name"
+        maxlength="16">
+
+      <button id="connectBtn">CONNECT</button>
+      <button class="secondary" data-screen="homeScreen">
+        BACK
+      </button>
+    </section>
+
+    <!-- LOBBY SCREEN -->
+    <section id="lobbyScreen" class="screen hidden">
+      <h2>Game Lobby</h2>
+
+      <p>Room: <strong id="roomCode">----</strong></p>
+      <p>Host IP: <strong id="hostAddress">Waiting...</strong></p>
+
+      <div id="playerList"></div>
+
+      <button id="startBtn" class="hidden">
+        START GAME
+      </button>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen hidden">
+      <h2 id="roundTitle">ROUND 1</h2>
+
+      <div id="neighborArea">
+        <p>Choose a card from your neighbor</p>
+        <div id="neighborCards"></div>
+      </div>
+
+      <div id="handArea">
+        <div id="myCards" class="hand"></div>
+      </div>
+
+      <button id="matchBtn">MATCH!</button>
+
+      <p id="gameMessage"></p>
+    </section>
+
+    <!-- ALERT SCREEN -->
+    <section id="alertScreen" class="screen hidden">
+      <h1>REACTION TIME!</h1>
+
+      <div id="redBall"></div>
+
+      <h2 id="alertTimer">10</h2>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen hidden">
+      <h1>ROUND RESULT</h1>
+
+      <h2 id="outPlayer"></h2>
+
+      <p id="resultMessage"></p>
+
+      <button id="continueBtn" class="hidden">
+        NEXT ROUND
+      </button>
+    </section>
+
+  </div>
+
+  <div id="edgeGlow"></div>
+
+  <script src="cards.js"></script>
+  <script src="network.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
