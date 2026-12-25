@@ -283,7 +283,12 @@ function pickNeighborCard(index) {
   };
 
   if (hostMode) {
-    handlePick({ ...message, clientId: "host" });
+    handlePick({
+      type: message.type,
+      ownerId: message.ownerId,
+      index: message.index,
+      clientId: "host"
+    });
   } else {
     sendToHost(message);
   }
@@ -408,7 +413,8 @@ async function finishReaction() {
   let slowestTime = -1;
 
   candidates.forEach(player => {
-    const time = reactionTimes[player.id] ?? 10000;
+    const time = reactionTimes[player.id] !== undefined
+      ? reactionTimes[player.id] : 10000;
     if (time > slowestTime) {
       slowestTime = time;
       slowest = player;
