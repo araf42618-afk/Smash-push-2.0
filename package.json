@@ -1,0 +1,17 @@
+
+{
+  "name": "shape-rush",
+  "version": "1.0.0",
+  "description": "Offline local multiplayer card game",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo Build complete"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
