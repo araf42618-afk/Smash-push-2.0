@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.shaperush.app",
+  "appName": "SHAPE RUSH",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
