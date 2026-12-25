@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -102,6 +101,23 @@
 
   <div id="edgeGlow"></div>
 
+  <script>
+    // DEBUG: show any JavaScript error on screen (old ES5 syntax on purpose)
+    window.onerror = function (msg, url, line, col) {
+      var box = document.getElementById("dbg");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "dbg";
+        box.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;" +
+          "background:#b91c1c;color:#fff;font:14px monospace;padding:10px;" +
+          "white-space:pre-wrap;word-break:break-all;";
+        document.body.appendChild(box);
+      }
+      var file = String(url).split("/").pop();
+      box.textContent += "ERROR: " + msg + "\n" + file + " line " + line + ":" + col + "\n\n";
+    };
+  </script>
+
   <script src="cards.js"></script>
   <script src="network.js"></script>
   <script src="game.js"></script>
@@ -109,3 +125,4 @@
 
 </body>
 </html>
+
