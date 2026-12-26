@@ -1,0 +1,253 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #10172a;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+#app {
+  min-height: 100vh;
+  position: relative;
+}
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+h1 {
+  font-size: 34px;
+  color: #22d3ee;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+p {
+  color: #cbd5e1;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 17px 25px;
+  width: 100%;
+  max-width: 320px;
+  font-size: 18px;
+  font-weight: bold;
+  background: #22d3ee;
+  color: #10172a;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.secondary {
+  background: #334155;
+  color: white;
+}
+
+input {
+  width: 100%;
+  max-width: 320px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid #334155;
+  background: #1e293b;
+  color: white;
+  font-size: 16px;
+}
+
+#playerList {
+  width: 100%;
+  max-width: 350px;
+}
+
+.player-item {
+  padding: 13px;
+  margin: 7px;
+  background: #1e293b;
+  border-radius: 10px;
+}
+
+#handArea {
+  position: absolute;
+  bottom: 100px;
+  left: 0;
+  width: 100%;
+  height: 190px;
+}
+
+.hand {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.card {
+  position: absolute;
+  width: 72px;
+  height: 110px;
+  bottom: 15px;
+  left: 50%;
+  margin-left: -36px;
+  border-radius: 12px;
+  background: white;
+  color: #10172a;
+  border: 3px solid #22d3ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  transform-origin: bottom center;
+  transition: transform 0.35s ease,
+              left 0.35s ease,
+              opacity 0.35s ease;
+}
+
+.card:nth-child(1) {
+  transform: translateX(-65px) rotate(-15deg);
+}
+
+.card:nth-child(2) {
+  transform: translateX(-25px) translateY(-12px) rotate(-5deg);
+}
+
+.card:nth-child(3) {
+  transform: translateX(25px) translateY(-12px) rotate(5deg);
+}
+
+.card:nth-child(4) {
+  transform: translateX(65px) rotate(15deg);
+}
+
+.card.back {
+  background: #8b5cf6;
+  color: white;
+  border-color: #c4b5fd;
+}
+
+#neighborArea {
+  position: absolute;
+  top: 100px;
+  width: 100%;
+  text-align: center;
+}
+
+#neighborCards {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+#neighborCards .card {
+  position: static;
+  margin: 0;
+  width: 55px;
+  height: 85px;
+  font-size: 25px;
+  transform: none;
+}
+
+#matchBtn {
+  position: absolute;
+  bottom: 25px;
+  background: #22c55e;
+}
+
+#redBall {
+  width: 115px;
+  height: 115px;
+  background: #ef4444;
+  border-radius: 50%;
+  box-shadow: 0 0 35px #ef4444;
+  cursor: pointer;
+}
+
+#alertScreen {
+  background: #350b12;
+}
+
+#edgeGlow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: inset 0 0 0 0 transparent;
+}
+
+#edgeGlow.green {
+  box-shadow: inset 0 0 25px 8px #22c55e;
+}
+
+#edgeGlow.red {
+  box-shadow: inset 0 0 35px 12px #ef4444;
+}
+
+@media (max-height: 600px) {
+  #handArea {
+    bottom: 70px;
+  }
+
+  .card {
+    height: 90px;
+  }
+}
+
+/* ===== cards from the sketch ===== */
+#myCards, #neighborCards { display:flex; justify-content:center; flex-wrap:nowrap; min-height:130px; padding-top:14px; }
+#myCards .card, #neighborCards .card {
+  position:relative; flex:none; width:68px; height:100px; margin:0 -4px; padding:0;
+  background:#fff; color:#111; border:2px solid #222; border-radius:8px;
+  transform:translateY(var(--y)) rotate(var(--r)); transform-origin:bottom center;
+}
+.card svg { width:100%; height:100%; fill:currentColor; display:block; }
+.card span { position:absolute; }
+.card .c1 { top:4px; left:4px; width:14px; height:14px; }
+.card .c2 { bottom:4px; right:4px; width:14px; height:14px; }
+.card .mid { top:30px; left:13px; width:40px; height:40px; }
+#neighborCards .card.back {
+  border:5px solid #fff; background-color:#1d78c1;
+  background-image:repeating-linear-gradient(45deg,#0b2a4a 0,#0b2a4a 1px,transparent 1px,transparent 10px),
+    repeating-linear-gradient(-45deg,#0b2a4a 0,#0b2a4a 1px,transparent 1px,transparent 10px);
+}
+#neighborCards .card.wait { opacity:0.5; }
+#myCards .card.flip-in { animation:flipIn 0.6s ease-out; }
+#myCards .card.fly-out { animation:flyOut 0.45s ease-in forwards; }
+@keyframes flipIn { from { transform:translateY(-240px) rotateY(180deg); } to { transform:translateY(var(--y)) rotate(var(--r)); } }
+@keyframes flyOut { to { transform:translateX(100vw) rotate(40deg); opacity:0; } }
+/* red button in the middle */
+#matchBtn {
+  display:block; width:96px; height:96px; min-height:96px; margin:20px auto; padding:0;
+  border-radius:50%; border:5px solid #fff; background:#ef4444; color:#fff;
+  font-size:16px; font-weight:bold; box-shadow:0 0 24px #ef4444;
+}
